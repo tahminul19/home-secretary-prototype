@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Home Secretary — Beecham Household</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="pin"></span>
+      <h1>The Home Secretary</h1>
+      <p>One noticeboard for the whole household.</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Log in</button>
+      <button class="auth-tab" data-tab="register">Start a household</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Email<input type="email" id="loginEmail" required placeholder="mrs.beecham@example.com" /></label>
+      <label>Password<input type="password" id="loginPassword" required placeholder="password123" /></label>
+      <button type="submit" class="btn-primary">Log in</button>
+      <p class="hint">Demo household is pre-seeded — try <strong>mrs.beecham@example.com</strong> / <strong>password123</strong>. Other members: mr.beecham, john, anna, thomas, lisa @example.com.</p>
+    </form>
+
+    <form id="registerForm" class="auth-form hidden">
+      <label>Your name<input type="text" id="regName" required placeholder="e.g. Jordan Smith" /></label>
+      <label>Email<input type="email" id="regEmail" required /></label>
+      <label>Password<input type="password" id="regPassword" required minlength="6" /></label>
+      <label>Household name<input type="text" id="regHousehold" required placeholder="e.g. The Smith Family" /></label>
+      <button type="submit" class="btn-primary">Create household</button>
+      <p class="hint">You'll become the administrator for this new household and can add members afterwards.</p>
+    </form>
+
+    <p id="authError" class="auth-error hidden"></p>
+  </div>
+</div>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="pin small"></span>
+      <span>Home Secretary</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="calendar">Calendar &amp; Events</button>
+      <button class="tab" data-view="chores">Chores</button>
+      <button class="tab" data-view="shopping">Shopping List</button>
+      <button class="tab" data-view="holiday">Holiday Planner</button>
+      <button class="tab" data-view="household">Household</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button id="notifBtn" class="notif-btn" aria-label="Notifications" aria-haspopup="true">🔔 <span id="notifCount" class="badge hidden">0</span></button>
+      <div class="me">
+        <div id="meName">—</div>
+        <button id="logoutBtn" class="link-btn">Log out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Notifications drawer -->
+    <div id="notifDrawer" class="notif-drawer hidden">
+      <h3>Notifications</h3>
+      <div id="notifList" class="notif-list"></div>
+    </div>
+
+    <!-- CALENDAR VIEW -->
+    <section id="view-calendar" class="view active">
+      <header class="view-header">
+        <h2>Calendar &amp; Events</h2>
+        <div class="header-actions">
+          <button class="btn-secondary" id="exportIcsBtn">Export my calendar (.ics)</button>
+          <button class="btn-primary" id="newEventBtn">+ New event</button>
+        </div>
+      </header>
+      <div class="calendar-grid-wrap">
+        <div class="calendar-grid-header">
+          <button class="btn-secondary small" id="calPrevBtn" aria-label="Previous month">&larr;</button>
+          <h3 id="calMonthLabel">Month</h3>
+          <button class="btn-secondary small" id="calNextBtn" aria-label="Next month">&rarr;</button>
+        </div>
+        <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Month calendar"></div>
+      </div>
+      <h3 class="list-heading">Upcoming events</h3>
+      <div id="eventList" class="card-grid"></div>
+    </section>
+
+    <!-- CHORES VIEW -->
+    <section id="view-chores" class="view">
+      <header class="view-header">
+        <h2>Chores</h2>
+        <div class="header-actions">
+          <button class="btn-secondary" id="exportCsvBtn">Export my tasks (.csv)</button>
+          <button class="btn-primary" id="newChoreBtn">+ New chore</button>
+        </div>
+      </header>
+      <div class="chore-layout">
+        <div id="choreList" class="card-grid"></div>
+        <aside class="summary-panel">
+          <h3>Fairness summary</h3>
+          <div class="summary-controls">
+            <label>From <input type="date" id="summaryFrom" /></label>
+            <label>To <input type="date" id="summaryTo" /></label>
+            <button id="refreshSummaryBtn" class="btn-secondary">Update</button>
+          </div>
+          <div id="summaryList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SHOPPING VIEW -->
+    <section id="view-shopping" class="view">
+      <header class="view-header">
+        <h2>Shopping List</h2>
+        <button class="btn-primary" id="newItemBtn">+ Add item</button>
+      </header>
+      <div class="merge-bar">
+        <input type="text" id="mergeStoreInput" placeholder="Store name to check for a merge, e.g. ABC" />
+        <button id="mergeBtn" class="btn-secondary">Merge same-store trips added today</button>
+      </div>
+      <div id="shoppingList" class="card-grid"></div>
+    </section>
+
+    <!-- HOLIDAY PLANNER VIEW -->
+    <section id="view-holiday" class="view">
+      <header class="view-header">
+        <h2>Holiday Planner</h2>
+      </header>
+      <div class="holiday-layout">
+        <div class="card">
+          <h4>Submit your availability</h4>
+          <form id="holidayForm">
+            <label>Destination preference (optional)<input type="text" id="holDestination" placeholder="e.g. Cornwall" /></label>
+            <label>Available from<input type="date" id="holStart" required /></label>
+            <label>Available to<input type="date" id="holEnd" required /></label>
+            <button type="submit" class="btn-primary">Submit availability</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Household submissions</h4>
+          <div id="holidaySubmissions" class="meta"></div>
+        </div>
+        <div class="card" id="holidayResultCard">
+          <h4>Best overlapping dates</h4>
+          <div id="holidayResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOUSEHOLD VIEW -->
+    <section id="view-household" class="view">
+      <header class="view-header">
+        <h2>Household</h2>
+        <button class="btn-primary hidden" id="newMemberBtn">+ Add member</button>
+      </header>
+      <div id="memberList" class="card-grid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

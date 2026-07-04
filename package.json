@@ -1,0 +1,15 @@
+{
+  "name": "home-secretary-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Home Secretary — a shared calendar, chores and shopping list prototype for the Beecham household case study (Coursework 2).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

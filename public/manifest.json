@@ -1,0 +1,10 @@
+{
+  "name": "The Home Secretary",
+  "short_name": "HomeSecretary",
+  "description": "Shared calendar, chores and shopping list for the household.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EF",
+  "theme_color": "#1F6F6B",
+  "icons": []
+}
